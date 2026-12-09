@@ -9,5 +9,39 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-231214-9532-AbukuProblem42EnforceNimberDomination",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ and $B$ be any jointly short impartial rulesets on a common set of positions $X$, and let $E=A\\odot B$ be their enforce combination. Suppose $A$ dominates $B$, so that $O_E(x)=O_A(x)$ for every $x\\in X$. Must the enforce nimber $G^E(x)$ equal the ordinary nimber $G_A(x)$ for every $x\\in X$?",
+          "title": "Abuku et al.’s Problem 42 on nimber domination under the enforce operator",
+          "value": "Domination identifies the winning positions in a single component. The question asks whether this determines the nimbers that govern play in disjunctive sums."
+        },
+        "zh": {
+          "statement": "设 $A$ 和 $B$ 是同一局面集 $X$ 上任意两个联合短的无偏规则集，令 $E=A\\odot B$ 为它们的强制组合。假设 $A$ 支配 $B$，即对每个 $x\\in X$ 都有 $O_E(x)=O_A(x)$。那么，对每个 $x\\in X$，强制组合的尼姆数 $G^E(x)$ 是否必等于 $A$ 的普通尼姆数 $G_A(x)$？",
+          "title": "Abuku 等人的强制算子尼姆数支配问题（问题 42）",
+          "value": "支配关系确定单个游戏组件的必胜局面。本题询问这些信息能否进一步确定用于析取和的尼姆数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tomoaki Abuku",
+          "Shun-ichi Kimura",
+          "Hironori Kiya",
+          "Urban Larsson",
+          "Indrajit Saha",
+          "Koki Suetsugu",
+          "Takahiro Yamashita"
+        ],
+        "locator": "§8, Problem 42, printed and PDF p. 23.",
+        "path": "README.md",
+        "prior_credit": "Abuku, Kimura, Kiya, Larsson, Saha, Suetsugu and Yamashita pose Problem 42 in the cited preprint. TrureTuring (The Omega Institute) supplies the formal refutation at the pinned revision. Its three-position counterexample has identical perfect-play outcomes at every position and ordinary nimber 2 versus enforce nimber 1 at position 2.",
+        "revision": "1b3026473fb1f4828483a692a600db70ee0ff434",
+        "sha256": "8f151a89b46537ae5d6a80340286b627a845cb13a50d4c00d506c734f583ad44"
+      },
+      "state": "preparing",
+      "target_digest": "00b18bc6545705006708443907ff4f37f1628f048065524e2fa6d58ad5aa7b46"
+    }
+  }
 }
