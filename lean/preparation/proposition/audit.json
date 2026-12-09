@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The type X may be empty or infinite. Each option set can be empty, finite, or infinite as joint shortness permits.",
+      "clause": "shared-impartial-options",
+      "conclusion": "The target compares the two nimbers on positions of the very same X used for the outcome assumptions.",
+      "definitions": "An option map f : X → Set X gives exactly the legal destination positions under one impartial ruleset, independent of the player.",
+      "dependencies": "The target uses Mathlib sets for the power set and Lean function types for the two option maps.",
+      "hypotheses": "Both maps use the same X as domain and codomain of destinations, as required by the enforce operator.",
+      "nonvacuity": "The archived three-position pair realizes this domain and the shared-board assumptions.",
+      "quantifiers": "The proposition quantifies over a common type X and every pair of option maps from X into subsets of X.",
+      "scope_and_credit": "The common-board impartial domain is from Definition 2 of the paper and applies throughout its Problem 42.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A terminal union position admits T = 0. The bound may vary with x, and each individual ruleset inherits shortness.",
+      "clause": "joint-shortness",
+      "conclusion": "The missing step by index T bounds every legal prefix by T moves and makes the subsequent recursions meaningful.",
+      "definitions": "The union option map is evaluated at each current position, so a legal prefix can alternate between the two underlying rulesets.",
+      "dependencies": "The bounded-length definition uses natural indices, set membership, and pointwise unions of the option sets.",
+      "hypotheses": "The target assumes abukuJointlyShort before introducing the four outcome and nimber functions.",
+      "nonvacuity": "In the pinned witness every legal union move decreases the position index, providing a bound from each start.",
+      "quantifiers": "For every start x there exists a natural bound T, and every sequence from x has an illegal union step at an index i ≤ T.",
+      "scope_and_credit": "Definitions 4 and 10 give the bound and the union. The Lean sequence encoding preserves their per-position quantifiers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either set is empty, its universal condition holds and the opponent can enforce immediate loss for the current player.",
+      "clause": "normal-play-and-enforcement",
+      "conclusion": "The disjunction in abukuIsEnforceOutcome expresses that one enforced choice suffices to leave the current player losing.",
+      "definitions": "In normal play the current player loses when the enforced set is empty or when every available move hands a win to the next player.",
+      "dependencies": "The ordinary and enforce recursions use the normal-play outcomes P and N and rely on the bound on legal prefixes.",
+      "hypotheses": "The two choices are available at every turn on the jointly short board, with the same option maps throughout.",
+      "nonvacuity": "The witness includes an empty pair of option sets at position 0 and nonempty option sets at positions 1 and 2.",
+      "quantifiers": "At each position the opponent can enforce either of the two sets before the current player chooses an option.",
+      "scope_and_credit": "Definition 13 assigns the enforcement choice to the opponent. The source states the normal-play loss convention in §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty A-option set makes the universal condition true and therefore classifies that position as P.",
+      "clause": "ordinary-outcome",
+      "conclusion": "Under a legal move the roles switch, so x is losing for the player to move exactly when each successor is winning for its current player.",
+      "definitions": "The predicate PA represents the P class, and its negation represents the N class for the two-outcome normal-play game.",
+      "dependencies": "Joint shortness bounds play under A and supports uniqueness of the outcome assignment by induction on the longest remaining play.",
+      "hypotheses": "abukuIsOutcome fA PA fixes the ordinary outcome predicate by the finite-depth recursion on A-options.",
+      "nonvacuity": "The pinned witness provides an ordinary outcome map (P,N,N), including a terminal P and two nonterminal N positions.",
+      "quantifiers": "At each x, the predicate PA x is equivalent to requiring N at every position reachable under A.",
+      "scope_and_credit": "The outcome convention is Definition 5. The predicate encoding is the formal representation of the same two outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If one set is empty the condition already holds. If each set contains a P option, the current player can win whichever set is enforced.",
+      "clause": "enforce-outcome",
+      "conclusion": "The previous player wins by enforcing either set whose successors are all N under E. Inclusive disjunction allows both sets to qualify.",
+      "definitions": "PE classifies P-positions of E. Both sets are tested using successors classified by this same PE predicate.",
+      "dependencies": "The outcome recursion depends on the two rule choices and on the height of the union for recursive interpretation.",
+      "hypotheses": "The target requires abukuIsEnforceOutcome fA fB PE with the same fA and fB as the joint shortness hypothesis.",
+      "nonvacuity": "The pinned witness explicitly supplies the enforce outcome map and checks the recursion at all three positions.",
+      "quantifiers": "For each x the equivalence quantifies universally over each of the two option sets within its own disjunct.",
+      "scope_and_credit": "The condition expresses perfect play under the per-turn enforcement in the paper and concerns the whole combined ruleset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty board the antecedent holds vacuously. Empty option sets are handled by the ordinary and enforce recursions at each position.",
+      "clause": "domination",
+      "conclusion": "The pointwise equivalence of P classes is precisely the domination hypothesis passed to the nimber implication.",
+      "definitions": "Equality of the two-valued outcomes is equivalent to PE x ↔ PA x because the P class determines each outcome.",
+      "dependencies": "The equivalence uses the two recursions and the exhaustive P and N classification of short normal play.",
+      "hypotheses": "The comparison is between the enforce outcome and the ordinary outcome of the dominating ruleset A, using the same x.",
+      "nonvacuity": "Every position of the pinned three-position board has equal ordinary and enforced outcomes, both represented by (P,N,N).",
+      "quantifiers": "The antecedent is universal in x and follows the universal choice of rulesets and of the functions satisfying the recursions.",
+      "scope_and_credit": "Definition 14 assigns domination to A under this equality. The pinned declaration uses the same directed comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty value set the least excluded natural is 0. The Nat infimum convention for an empty complement is outside the jointly short recursion inputs.",
+      "clause": "least-excluded-natural",
+      "conclusion": "On these sets the Lean value is the least excluded natural required by the source definition.",
+      "definitions": "abukuMex uses the natural infimum of the complement, which is its least element whenever the complement is nonempty.",
+      "dependencies": "Mathlib.Order.Lattice.Nat supplies natural infima. The bound supplied by shortness ensures the ordinary and enforce mex agree with Definition 28 on their inputs.",
+      "hypotheses": "The longest legal path from a fixed position is finite. By height induction the option nimbers lie below that height, so the relevant value sets are finite.",
+      "nonvacuity": "The pinned certificate computes mex using the least-missing-number characterization on concrete finite option-value sets.",
+      "quantifiers": "The mex operation is defined on sets of natural numbers and is applied to the relevant option-value sets at each position.",
+      "scope_and_credit": "Definition 28 describes finite sets of values. The proof obligations preserve this interpretation on the boards covered by Problem 42.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A terminal A-position has empty value image and nimber 0. Infinite branching of finite height still produces a finite value image.",
+      "clause": "ordinary-nimber",
+      "conclusion": "For each x the target requirement is GA x equal to the mex of the ordinary A-option image, matching the first displayed row.",
+      "definitions": "The set image G '' f x consists of the ordinary nimbers of A-successors, with repeated values counted as one set element.",
+      "dependencies": "This recursion uses the option image and abukuMex, with the natural-value bound arising from the finite height of A.",
+      "hypotheses": "The ordinary assignment GA is required to satisfy abukuIsNimValue fA GA under the inherited shortness of A.",
+      "nonvacuity": "The pinned witness supplies the ordinary assignment (0,1,2) and establishes the recurrence at all three positions.",
+      "quantifiers": "The ordinary nimber recurrence holds for every x in X, and the image ranges over all y in the A-option set.",
+      "scope_and_credit": "The ordinary recurrence is the source’s Definition 29 for the dominating ruleset, and the draft denotes it by G_A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty option set makes the intersection empty and gives enforce nimber 0, in agreement with Theorem 34(1).",
+      "clause": "enforce-nimber",
+      "conclusion": "The target requirement is GE x equal to mex of that intersection, with a common value allowed to come from different successors.",
+      "definitions": "The recurrence first forms each image of enforce nimbers and takes their intersection before taking the least excluded natural.",
+      "dependencies": "The recurrence uses natural mex, set images and intersection, with recursive calls at smaller union height.",
+      "hypotheses": "abukuIsEnforceNimValue fA fB GE applies on the jointly short pair, using both original maps and one shared nimber function.",
+      "nonvacuity": "The pinned witness supplies the enforce assignment (0,1,1), which it checks at every position under the same formula.",
+      "quantifiers": "At each x the two set images independently range over the corresponding option set using the same enforce assignment GE.",
+      "scope_and_credit": "Definition 33 is the paper’s enforce nimber definition. It is the second formula in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality covers terminal and nonterminal positions. Finite boards are included within the unrestricted common-position domain.",
+      "clause": "problem-42-implication",
+      "conclusion": "The positive proposition asks whether the domination premise implies GE x = GA x for every x. The archived solution proves its negation.",
+      "definitions": "The two outcome maps and two nimber maps are bound with their respective recursive predicates, which determine their pointwise values by finite height.",
+      "dependencies": "The frozen target depends on the two Mathlib imports and its local definitions. The separately pinned TrureTuring result supplies the disproof.",
+      "hypotheses": "The premise requires outcome domination at every position together with joint shortness and the four source recursions.",
+      "nonvacuity": "The archived certificate instantiates all premises on three positions and derives a contradiction from the proposed equality at position 2.",
+      "quantifiers": "The question ranges over all common position sets, all jointly short impartial pairs, and all positions of each pair.",
+      "scope_and_credit": "The seven paper authors ask both formulations of the same Problem 42 in §8. TrureTuring owns the cited refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "74044dd206e9dbb33d3c44c4e3a77fb39741f6bffcba3ea2ba49518c73524afa",
+  "repository": "lean4human/L4H-20261209-231214-9532-AbukuProblem42EnforceNimberDomination",
+  "reviewer_operation": "site-review-FLk_t9fxBO4juKj1DgA487eOe082i0yzg_Tk1mIG_pk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, both decoded publication translations, and Target.lean cover the shared impartial board, normal play, the per-start joint bound, the opponent’s enforcement choice, the ordinary and enforce outcomes, pointwise domination, mex, and each nimber recursion. They preserve the full universal consequence of Problem 42 on the same board. The wording about nimber domination and its pointwise explanation ask the same question. The separately cited three-position certificate refutes that exact implication.",
+  "source_digest": "8f151a89b46537ae5d6a80340286b627a845cb13a50d4c00d506c734f583ad44",
+  "target_id": "proposition"
+}
