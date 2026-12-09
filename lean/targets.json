@@ -24,6 +24,30 @@
           "value": "支配关系确定单个游戏组件的必胜局面。本题询问这些信息能否进一步确定用于析取和的尼姆数。"
         }
       },
+      "review": {
+        "boundary_cases": "Immediate loss follows when an enforced option set is empty. The corresponding enforce nimber is 0. The statement also allows an empty common board and infinite boards of finite play height at each start.",
+        "correspondence": {
+          "conclusion": "For every position x the enforce nimber GE x equals the ordinary nimber GA x of the dominating ruleset A.",
+          "correspondence": "Target.lean encodes P by a predicate, N by its negation, and the source options by sets. The natural mex and both recursions use the same value sets as the frozen formulas.",
+          "definitions": "Definitions 2, 4, 5, 10, 13, 14, 28, 29 and 33 supply options, shortness, outcomes, joint shortness, enforcement, domination, mex and the two nimber recursions.",
+          "hypotheses": "On one common board, the impartial pair is jointly short. Its ordinary and enforce outcomes match at every position, and all four functions obey the source recursions.",
+          "reviewer": "site-review-FLk_t9fxBO4juKj1DgA487eOe082i0yzg_Tk1mIG_pk",
+          "scope": "This is the full positive implication of Problem 42, between jointly short impartial rulesets. Its negation is the direction of the referenced certificate.",
+          "source_statement": "In §8, Problem 42 asks whether ruleset domination entails pointwise equality of the enforce nimbers and the nimbers of the dominating ruleset."
+        },
+        "dependencies": "The statement uses the two frozen Mathlib imports. The citation adapter uses the pinned TrureTuring outcome constructors and its named result to derive the negation.",
+        "domains": "The common position type is arbitrary in Lean Type. Each option map returns a subset of this type and both nimber maps return natural numbers.",
+        "evidence": {
+          "audit_sha256": "6e53c212667bee36b1e062a4acc53f738b7c46a7ae73568c8224e7320a274bf2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "74044dd206e9dbb33d3c44c4e3a77fb39741f6bffcba3ea2ba49518c73524afa"
+        },
+        "nonvacuity": "The pinned three-position pair satisfies joint shortness and all outcome and nimber recursions, and its equal outcomes activate the domination premise.",
+        "preparer": "site-publication-1b3026473fb1f4828483a692a600db70ee0ff434",
+        "reviewer": "site-review-FLk_t9fxBO4juKj1DgA487eOe082i0yzg_Tk1mIG_pk",
+        "source_sha256": "8f151a89b46537ae5d6a80340286b627a845cb13a50d4c00d506c734f583ad44",
+        "target_digest": "00b18bc6545705006708443907ff4f37f1628f048065524e2fa6d58ad5aa7b46"
+      },
       "source": {
         "authors": [
           "Tomoaki Abuku",
@@ -40,7 +64,7 @@
         "revision": "1b3026473fb1f4828483a692a600db70ee0ff434",
         "sha256": "8f151a89b46537ae5d6a80340286b627a845cb13a50d4c00d506c734f583ad44"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "00b18bc6545705006708443907ff4f37f1628f048065524e2fa6d58ad5aa7b46"
     }
   }
