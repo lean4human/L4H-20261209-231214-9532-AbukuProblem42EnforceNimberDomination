@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each option map $f_R:X\\to\\mathcal P(X)$, for $R\\in\\{A,B\\}$, assigns the same options to either player.",
+      "id": "shared-impartial-options",
+      "lean_fragment": "  ∀ (X : Type) (fA fB : X → Set X), abukuJointlyShort fA fB →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Joint shortness means that from each starting position there is a finite bound on the length of every play that uses the union $f_A(z)\\cup f_B(z)$ at each position $z$.",
+      "id": "joint-shortness",
+      "lean_fragment": "def abukuShort {X : Type} (f : X → Set X) : Prop :=\n  ∀ x : X, ∃ T : ℕ, ∀ s : ℕ → X, s 0 = x → ∃ i ≤ T, s (i + 1) ∉ f (s i)\n\ndef abukuJointlyShort {X : Type} (fA fB : X → Set X) : Prop :=\n  abukuShort fun x => fA x ∪ fB x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Play is normal, so a player with no legal move loses. In $E$, the opponent chooses which of $f_A(x)$ and $f_B(x)$ is available before each move.",
+      "id": "normal-play-and-enforcement",
+      "lean_fragment": "def abukuIsEnforceOutcome {X : Type} (fA fB : X → Set X) (P : X → Prop) : Prop :=\n  ∀ x, P x ↔ ((∀ y ∈ fA x, ¬ P y) ∨ (∀ y ∈ fB x, ¬ P y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The perfect-play outcome is $P$ if the previous player wins and $N$ if the player to move wins. In $A$, a position is $P$ exactly when all $A$-options are $N$.",
+      "id": "ordinary-outcome",
+      "lean_fragment": "def abukuIsOutcome {X : Type} (f : X → Set X) (P : X → Prop) : Prop :=\n  ∀ x, P x ↔ ∀ y ∈ f x, ¬ P y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $E$, a position is $P$ exactly when one of the two option sets consists entirely of $N$-positions of $E$.",
+      "id": "enforce-outcome",
+      "lean_fragment": "def abukuIsEnforceOutcome {X : Type} (fA fB : X → Set X) (P : X → Prop) : Prop :=\n  ∀ x, P x ↔ ((∀ y ∈ fA x, ¬ P y) ∨ (∀ y ∈ fB x, ¬ P y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $A$ dominates $B$, so that $O_E(x)=O_A(x)$ for every $x\\in X$.",
+      "id": "domination",
+      "lean_fragment": "    ∀ (PA PE : X → Prop) (GA GE : X → ℕ),\n      abukuIsOutcome fA PA → abukuIsEnforceOutcome fA fB PE →\n      abukuIsNimValue fA GA → abukuIsEnforceNimValue fA fB GE →\n      (∀ x, PE x ↔ PA x) → ∀ x, GE x = GA x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $\\operatorname{mex}(S)$ the least nonnegative integer outside $S$, the nimbers satisfy",
+      "id": "least-excluded-natural",
+      "lean_fragment": "noncomputable def abukuMex (s : Set ℕ) : ℕ :=\n  sInf sᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G_A(x)&=\\operatorname{mex}\\{G_A(y)\\mid y\\in f_A(x)\\},\\\\",
+      "id": "ordinary-nimber",
+      "lean_fragment": "def abukuIsNimValue {X : Type} (f : X → Set X) (G : X → ℕ) : Prop :=\n  ∀ x, G x = abukuMex (G '' f x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "G^E(x)&=\\operatorname{mex}\\bigl(\\{G^E(y)\\mid y\\in f_A(x)\\}\\cap\n  \\{G^E(y)\\mid y\\in f_B(x)\\}\\bigr).",
+      "id": "enforce-nimber",
+      "lean_fragment": "def abukuIsEnforceNimValue {X : Type} (fA fB : X → Set X) (G : X → ℕ) : Prop :=\n  ∀ x, G x = abukuMex (G '' fA x ∩ G '' fB x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the enforce nimber $G^E(x)$ equal the ordinary nimber $G_A(x)$ for every $x\\in X$?",
+      "id": "problem-42-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (X : Type) (fA fB : X → Set X), abukuJointlyShort fA fB →\n    ∀ (PA PE : X → Prop) (GA GE : X → ℕ),\n      abukuIsOutcome fA PA → abukuIsEnforceOutcome fA fB PE →\n      abukuIsNimValue fA GA → abukuIsEnforceNimValue fA fB GE →\n      (∀ x, PE x ↔ PA x) → ∀ x, GE x = GA x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b3026473fb1f4828483a692a600db70ee0ff434",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the universal implication for jointly short impartial pairs on a shared board. The separately cited TrureTuring certificate supplies a three-position disproof via a local adapter.",
+      "credit": "Abuku, Kimura, Kiya, Larsson, Saha, Suetsugu and Yamashita pose Problem 42 in arXiv:2311.01006v2, §8, p. 23. The Omega Institute’s TrureTuring project supplies the pinned formal refutation.",
+      "motivation": "Ruleset domination preserves the perfect-play outcome at every starting position. Problem 42 asks whether that agreement determines the nimbers used in disjunctive sums.",
+      "statement": "Let $A$ and $B$ be any jointly short impartial rulesets on a common set of positions $X$, and let $E=A\\odot B$ be their enforce combination. Suppose $A$ dominates $B$, so that $O_E(x)=O_A(x)$ for every $x\\in X$. Must the enforce nimber $G^E(x)$ equal the ordinary nimber $G_A(x)$ for every $x\\in X$?",
+      "title": "Abuku et al.’s Problem 42 on nimber domination under the enforce operator"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化同一局面集上联合短的无偏规则集之间的全称蕴含。固定的 TrureTuring 三局面否证通过解答文件的结果谓词转换接到该目标。",
+      "credit": "Abuku、Kimura、Kiya、Larsson、Saha、Suetsugu 和 Yamashita 在 arXiv:2311.01006v2 第 8 节第 23 页提出问题 42。形式化否证来自 The Omega Institute 的 TrureTuring 固定声明。",
+      "motivation": "规则集支配保留每个起始局面的最优对局结果。问题 42 询问这种逐点一致性能否进一步确定决定析取和结果的尼姆数。",
+      "statement": "设 $A$ 和 $B$ 是同一局面集 $X$ 上任意两个联合短的无偏规则集，令 $E=A\\odot B$ 为它们的强制组合。假设 $A$ 支配 $B$，即对每个 $x\\in X$ 都有 $O_E(x)=O_A(x)$。那么，对每个 $x\\in X$，强制组合的尼姆数 $G^E(x)$ 是否必等于 $A$ 的普通尼姆数 $G_A(x)$？",
+      "title": "Abuku 等人的强制算子尼姆数支配问题（问题 42）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-231214-9532-AbukuProblem42EnforceNimberDomination",
+  "review_scope": {
+    "boundary_cases": "Immediate loss follows when an enforced option set is empty. The corresponding enforce nimber is 0. The statement also allows an empty common board and infinite boards of finite play height at each start.",
+    "correspondence": {
+      "conclusion": "For every position x the enforce nimber GE x equals the ordinary nimber GA x of the dominating ruleset A.",
+      "correspondence": "Target.lean encodes P by a predicate, N by its negation, and the source options by sets. The natural mex and both recursions use the same value sets as the frozen formulas.",
+      "definitions": "Definitions 2, 4, 5, 10, 13, 14, 28, 29 and 33 supply options, shortness, outcomes, joint shortness, enforcement, domination, mex and the two nimber recursions.",
+      "hypotheses": "On one common board, the impartial pair is jointly short. Its ordinary and enforce outcomes match at every position, and all four functions obey the source recursions.",
+      "reviewer": "site-review-FLk_t9fxBO4juKj1DgA487eOe082i0yzg_Tk1mIG_pk",
+      "scope": "This is the full positive implication of Problem 42, between jointly short impartial rulesets. Its negation is the direction of the referenced certificate.",
+      "source_statement": "In §8, Problem 42 asks whether ruleset domination entails pointwise equality of the enforce nimbers and the nimbers of the dominating ruleset."
+    },
+    "dependencies": "The statement uses the two frozen Mathlib imports. The citation adapter uses the pinned TrureTuring outcome constructors and its named result to derive the negation.",
+    "domains": "The common position type is arbitrary in Lean Type. Each option map returns a subset of this type and both nimber maps return natural numbers.",
+    "nonvacuity": "The pinned three-position pair satisfies joint shortness and all outcome and nimber recursions, and its equal outcomes activate the domination premise.",
+    "preparer": "site-publication-1b3026473fb1f4828483a692a600db70ee0ff434",
+    "reviewer": "site-review-FLk_t9fxBO4juKj1DgA487eOe082i0yzg_Tk1mIG_pk",
+    "source_sha256": "8f151a89b46537ae5d6a80340286b627a845cb13a50d4c00d506c734f583ad44",
+    "target_digest": "00b18bc6545705006708443907ff4f37f1628f048065524e2fa6d58ad5aa7b46"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tomoaki Abuku",
+      "Shun-ichi Kimura",
+      "Hironori Kiya",
+      "Urban Larsson",
+      "Indrajit Saha",
+      "Koki Suetsugu",
+      "Takahiro Yamashita"
+    ],
+    "locator": "§8, Problem 42, printed and PDF p. 23.",
+    "path": "README.md",
+    "prior_credit": "Abuku, Kimura, Kiya, Larsson, Saha, Suetsugu and Yamashita pose Problem 42 in the cited preprint. TrureTuring (The Omega Institute) supplies the formal refutation at the pinned revision. Its three-position counterexample has identical perfect-play outcomes at every position and ordinary nimber 2 versus enforce nimber 1 at position 2.",
+    "revision": "1b3026473fb1f4828483a692a600db70ee0ff434",
+    "sha256": "8f151a89b46537ae5d6a80340286b627a845cb13a50d4c00d506c734f583ad44"
+  },
+  "source_digest": "8f151a89b46537ae5d6a80340286b627a845cb13a50d4c00d506c734f583ad44",
+  "sources": {
+    "README.md": {
+      "sha256": "8f151a89b46537ae5d6a80340286b627a845cb13a50d4c00d506c734f583ad44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Lattice.Nat\nimport Mathlib.Data.Set.Lattice\n\n/- Abuku et al., arXiv:2311.01006v2, Problem 42. -/\n\n/-- Every starting position has a uniform bound on the length of play. -/\ndef abukuShort {X : Type} (f : X → Set X) : Prop :=\n  ∀ x : X, ∃ T : ℕ, ∀ s : ℕ → X, s 0 = x → ∃ i ≤ T, s (i + 1) ∉ f (s i)\n\ndef abukuJointlyShort {X : Type} (fA fB : X → Set X) : Prop :=\n  abukuShort fun x => fA x ∪ fB x\n\n/-- P marks the positions won by the previous player. -/\ndef abukuIsOutcome {X : Type} (f : X → Set X) (P : X → Prop) : Prop :=\n  ∀ x, P x ↔ ∀ y ∈ f x, ¬ P y\n\n/-- The opponent can enforce either option map before each move. -/\ndef abukuIsEnforceOutcome {X : Type} (fA fB : X → Set X) (P : X → Prop) : Prop :=\n  ∀ x, P x ↔ ((∀ y ∈ fA x, ¬ P y) ∨ (∀ y ∈ fB x, ¬ P y))\n\nnoncomputable def abukuMex (s : Set ℕ) : ℕ :=\n  sInf sᶜ\n\ndef abukuIsNimValue {X : Type} (f : X → Set X) (G : X → ℕ) : Prop :=\n  ∀ x, G x = abukuMex (G '' f x)\n\ndef abukuIsEnforceNimValue {X : Type} (fA fB : X → Set X) (G : X → ℕ) : Prop :=\n  ∀ x, G x = abukuMex (G '' fA x ∩ G '' fB x)\n\n/-- Does ruleset domination imply equality of the ordinary and enforce nimbers? -/\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type) (fA fB : X → Set X), abukuJointlyShort fA fB →\n    ∀ (PA PE : X → Prop) (GA GE : X → ℕ),\n      abukuIsOutcome fA PA → abukuIsEnforceOutcome fA fB PE →\n      abukuIsNimValue fA GA → abukuIsEnforceNimValue fA fB GE →\n      (∀ x, PE x ↔ PA x) → ∀ x, GE x = GA x\n",
+    "state": "preparing",
+    "target_digest": "00b18bc6545705006708443907ff4f37f1628f048065524e2fa6d58ad5aa7b46"
+  },
+  "target_id": "proposition"
+}
